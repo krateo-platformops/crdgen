@@ -72,6 +72,13 @@ func TestArrayEnumFieldWithHelper(t *testing.T) {
 	t.Logf("Generated structs: %s", string(b))
 }
 
+// The same schema gives the same type names on every run: 50 runs of one map order each.
+func TestDuplicateStructNamesAreStable(t *testing.T) {
+	for range 50 {
+		TestDuplicateStructGeneration(t)
+	}
+}
+
 func TestDuplicateStructGeneration(t *testing.T) {
 	root := jsonschema.Schema{
 		SchemaType: "http://json-schema.org/draft-06/schema#",

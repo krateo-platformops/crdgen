@@ -3,7 +3,9 @@ package transpiler
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"math/rand"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -170,7 +172,9 @@ func (g *transpiler) createStructs() (err error) {
 
 // process a block of definitions
 func (g *transpiler) processDefinitions(schema *jsonschema.Schema) error {
-	for key, subSchema := range schema.Definitions {
+	// sorted: which of two definitions with one name keeps it must not differ from run to run
+	for _, key := range slices.Sorted(maps.Keys(schema.Definitions)) {
+		subSchema := schema.Definitions[key]
 		if _, err := g.processSchema(strutil.ToGolangName(key), subSchema); err != nil {
 			return err
 		}
@@ -296,8 +300,9 @@ func (g *transpiler) processObject(name string, schema *jsonschema.Schema) (typ 
 	}
 	// cache the object name in case any sub-schemas recursively reference it
 	schema.GeneratedType = "*" + name
-	// regular properties
-	for propKey, prop := range schema.Properties {
+	// regular properties, sorted: which of two types with one name keeps it must not differ from run to run
+	for _, propKey := range slices.Sorted(maps.Keys(schema.Properties)) {
+		prop := schema.Properties[propKey]
 		fieldName := strutil.ToGolangName(propKey)
 		// calculate sub-schema name here, may not actually be used depending on type of schema!
 		subSchemaName := g.getSchemaName(fieldName, prop)
