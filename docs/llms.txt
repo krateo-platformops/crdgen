@@ -1,6 +1,5 @@
-# crdgen — LLM doc index (pinned: v0.6.0)
-# One line per file; regenerate the pin on release. Read files at the tag matching the
-# module version you consume (go get github.com/krateo-platformops/crdgen@v0.6.0).
+# crdgen: LLM doc index. Read the files at the tag you run.
+# One line per file. This is a Go library: that tag is the version in the consumer's go.mod (v-prefixed).
 docs/index.md: the map — what the crdgen library is, its place in the composition-CRD lineage, links to the whole bundle
 docs/overview.md: the four-stage pipeline — JSON-Schema parse, transpile to Go structs, jennifer codegen with kubebuilder markers, go mod tidy + controller-gen exec; workdir lifecycle, digest, design trade-offs
 docs/usage.md: go get + the minimal Generate call, runtime prerequisites (Go toolchain on PATH, module proxy), chart-derived GVK convention, debugging failures

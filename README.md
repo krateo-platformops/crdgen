@@ -60,7 +60,7 @@ In [`examples/`](examples/), each with preconditions and the one command
 - [docs/release.md](docs/release.md) — tag-only release convention (Go module proxy,
   no OCI artifact).
 - [docs/log.md](docs/log.md) — curated history.
-- [docs/llms.txt](docs/llms.txt) — the version-pinned agent index.
+- [docs/llms.txt](docs/llms.txt) — the index for assistants: one line per file.
 
 ## Develop & release
 

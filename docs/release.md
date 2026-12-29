@@ -40,8 +40,8 @@ reality per the documentation standard.)
    `go get github.com/krateo-platformops/crdgen@v0.7.0`. Optionally draft a GitHub
    Release on the tag for human-readable notes (release notes live there, not in the
    repo — [log.md](./log.md) is curated history, not a changelog).
-4. Update [llms.txt](./llms.txt)'s pin and the version referenced in
-   [usage.md](./usage.md)/README when the release changes what they state.
+4. Update the version referenced in [usage.md](./usage.md)/README when the release
+   changes what they state, and [llms.txt](./llms.txt) when a file under `docs/` is new.
 
 ## What CI runs (`.github/workflows/test.yaml`)
 
