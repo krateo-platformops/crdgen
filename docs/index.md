@@ -47,7 +47,7 @@ mapping rules and where the production pipeline diverges (int-or-string handling
   by the Go module proxy; no OCI artifact, no release workflow.
 - [log](./log.md) — curated history, v0.1.0 (2024) to v0.6.0 (the module-identity
   migration to `krateo-platformops`).
-- [llms.txt](./llms.txt) — the version-pinned agent index of this bundle.
+- [llms.txt](./llms.txt) — the index of this bundle for assistants: one line per file.
 
 ## Repo shape
 
